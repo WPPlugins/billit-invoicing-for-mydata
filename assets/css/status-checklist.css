@@ -1,0 +1,10 @@
+.billit-status { max-width: 900px; margin: 20px 0; padding: 4px 24px 20px; border: 1px solid #dcdcde; background: #fff; border-radius: 6px; }
+.billit-status h2 { margin: 16px 0 2px; font-size: 15px; }
+.billit-status .billit-status__intro { color: #646970; margin: 2px 0 10px; }
+.billit-status .billit-status__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 4px; }
+.billit-status .billit-status__item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 2px; border-top: 1px solid #f0f0f1; }
+.billit-status .billit-status__item .dashicons { font-size: 22px; width: 22px; height: 22px; flex: 0 0 22px; margin-top: 1px; }
+.billit-status .billit-status__txt { flex: 1; line-height: 1.4; }
+.billit-status .billit-status__txt .billit-status__sub { color: #646970; font-size: 12px; }
+.billit-status .billit-status__item .button { margin-top: 2px; }
+@media (max-width: 782px) { .billit-status .billit-status__grid { grid-template-columns: 1fr; } }
