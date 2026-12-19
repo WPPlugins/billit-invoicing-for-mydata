@@ -222,7 +222,7 @@ class Settings {
 	 */
 	private function render_connect_controls(): void {
 		?>
-		<p style="margin-top:12px;font-size:14px;"><strong><?php echo esc_html__( 'Έχεις ήδη λογαριασμό Billit; Σύνδεσε το κατάστημά σου.', 'billit-invoicing-for-mydata' ); ?></strong></p>
+		<p style="margin-top:12px;font-size:14px;"><strong><?php echo esc_html__( 'Έχετε ήδη λογαριασμό Billit; Συνδέστε το κατάστημά σας.', 'billit-invoicing-for-mydata' ); ?></strong></p>
 		<p>
 			<a href="<?php echo esc_url( $this->connection->connect_url() ); ?>" class="button button-primary button-hero">
 				<?php echo esc_html__( 'Σύνδεση με Billit', 'billit-invoicing-for-mydata' ); ?>
@@ -230,19 +230,19 @@ class Settings {
 		</p>
 
 		<div class="billit-woo-onboard" style="max-width:640px;margin:24px 0;padding:20px 24px;border:1px solid #dcdcde;border-left:4px solid #7f54b3;background:#fff;border-radius:4px;">
-			<h2 style="margin-top:0;"><?php echo esc_html__( 'Δεν έχεις ακόμα λογαριασμό Billit;', 'billit-invoicing-for-mydata' ); ?></h2>
+			<h2 style="margin-top:0;"><?php echo esc_html__( 'Δεν έχετε ακόμα λογαριασμό Billit;', 'billit-invoicing-for-mydata' ); ?></h2>
 			<p style="font-size:14px;">
 				<?php
 				printf(
 					/* translators: %s: emphasised "free 14-day trial". */
-					esc_html__( 'Το πρόσθετο είναι δωρεάν. Το Billit — που στέλνει τα παραστατικά σου στο myDATA — είναι υπηρεσία με συνδρομή, αλλά ξεκινάς με %s.', 'billit-invoicing-for-mydata' ),
+					esc_html__( 'Το πρόσθετο είναι δωρεάν. Το Billit — που στέλνει τα παραστατικά σας στο myDATA — είναι υπηρεσία με συνδρομή, αλλά ξεκινάτε με %s.', 'billit-invoicing-for-mydata' ),
 					'<strong>' . esc_html__( 'δωρεάν δοκιμή 14 ημερών', 'billit-invoicing-for-mydata' ) . '</strong>'
 				);
 				?>
 			</p>
 			<p>
 				<a href="https://billit.io/tryit" class="button button-secondary button-hero" target="_blank" rel="noopener noreferrer">
-					<?php echo esc_html__( 'Ξεκίνα δωρεάν δοκιμή 14 ημερών →', 'billit-invoicing-for-mydata' ); ?>
+					<?php echo esc_html__( 'Ξεκινήστε δωρεάν δοκιμή 14 ημερών →', 'billit-invoicing-for-mydata' ); ?>
 				</a>
 			</p>
 			<p>
@@ -297,7 +297,7 @@ class Settings {
 			?>
 		</p>
 		<?php ( new StatusChecklist( $this->connection ) )->render(); ?>
-		<p><?php echo esc_html__( 'Στείλε όλα τα προϊόντα σου στο Billit — χρήσιμο αν σύνδεσες ένα κατάστημα που είχε ήδη προϊόντα.', 'billit-invoicing-for-mydata' ); ?></p>
+		<p><?php echo esc_html__( 'Στείλτε όλα τα προϊόντα σας στο Billit — χρήσιμο αν συνδέσατε ένα κατάστημα που είχε ήδη προϊόντα.', 'billit-invoicing-for-mydata' ); ?></p>
 		<p>
 			<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . ProductSync::SYNC_ACTION ), ProductSync::SYNC_ACTION ) ); ?>" class="button button-secondary">
 				<?php echo esc_html__( 'Συγχρονισμός προϊόντων με Billit', 'billit-invoicing-for-mydata' ); ?>

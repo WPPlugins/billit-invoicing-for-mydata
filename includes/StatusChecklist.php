@@ -70,7 +70,7 @@ class StatusChecklist {
 		if ( null === $status ) {
 			echo '<p style="color:#646970;">'
 				. esc_html__( 'Δεν ήταν δυνατή η φόρτωση της κατάστασης από το Billit.', 'billit-invoicing-for-mydata' )
-				. ' <a href="' . esc_url( $this->refresh_url() ) . '">' . esc_html__( 'Δοκίμασε ξανά', 'billit-invoicing-for-mydata' ) . '</a></p>';
+				. ' <a href="' . esc_url( $this->refresh_url() ) . '">' . esc_html__( 'Δοκιμάστε ξανά', 'billit-invoicing-for-mydata' ) . '</a></p>';
 			return;
 		}
 
@@ -78,13 +78,13 @@ class StatusChecklist {
 		<div class="billit-status">
 			<h2><?php echo esc_html__( 'Κατάσταση εγκατάστασης Billit', 'billit-invoicing-for-mydata' ); ?></h2>
 			<p class="billit-status__intro">
-				<?php echo esc_html__( 'Μόλις ξεκίνησες;', 'billit-invoicing-for-mydata' ); ?>
-				<a href="<?php echo esc_url( self::HELP_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Δες τον οδηγό ρύθμισης βήμα-βήμα.', 'billit-invoicing-for-mydata' ); ?></a>
+				<?php echo esc_html__( 'Μόλις ξεκινήσατε;', 'billit-invoicing-for-mydata' ); ?>
+				<a href="<?php echo esc_url( self::HELP_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Δείτε τον οδηγό ρύθμισης βήμα-βήμα.', 'billit-invoicing-for-mydata' ); ?></a>
 			</p>
 
 			<?php if ( ! empty( $status['testing_mode'] ) ) : ?>
 				<div class="notice notice-warning inline" style="margin:10px 0;">
-					<p><?php echo esc_html__( 'Δοκιμαστική λειτουργία ενεργή — τα παραστατικά δημιουργούνται αλλά ΔΕΝ στέλνονται στο myDATA. Απενεργοποίησέ την στο Billit για πραγματική αποστολή.', 'billit-invoicing-for-mydata' ); ?></p>
+					<p><?php echo esc_html__( 'Δοκιμαστική λειτουργία ενεργή — τα παραστατικά δημιουργούνται αλλά ΔΕΝ στέλνονται στο myDATA. Απενεργοποιήστε την στο Billit για πραγματική αποστολή.', 'billit-invoicing-for-mydata' ); ?></p>
 				</div>
 			<?php endif; ?>
 
@@ -98,7 +98,7 @@ class StatusChecklist {
 						</span>
 						<?php if ( ! $item['ok'] && 'info' !== $item['severity'] && '' !== $item['fix'] ) : ?>
 							<a href="<?php echo esc_url( $item['fix'] ); ?>" class="button button-small" target="_blank" rel="noopener noreferrer">
-								<?php echo esc_html__( 'Ρύθμισε στο Billit', 'billit-invoicing-for-mydata' ); ?>
+								<?php echo esc_html__( 'Ρυθμίστε στο Billit', 'billit-invoicing-for-mydata' ); ?>
 							</a>
 						<?php endif; ?>
 					</div>

@@ -8,7 +8,7 @@
  * Plugin Name: Billit Invoicing for myDATA
  * Plugin URI: https://billit.io
  * Description: Αυτόματα παραστατικά myDATA για παραγγελίες WooCommerce μέσω Billit.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BILLIT_WOO_VERSION', '1.0.0' );
+define( 'BILLIT_WOO_VERSION', '1.0.1' );
 define( 'BILLIT_WOO_FILE', __FILE__ );
 define( 'BILLIT_WOO_DIR', plugin_dir_path( __FILE__ ) );
 

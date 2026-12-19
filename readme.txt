@@ -5,11 +5,11 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Automatic, compliant myDATA invoices and receipts for every WooCommerce order — connect in 5 minutes, no developer required.
+Automatic myDATA invoices and receipts for every WooCommerce order, issued through your Billit account. Guided setup, no code.
 
 == Description ==
 
@@ -30,12 +30,17 @@ must report to myDATA. Because its audience is Greek, the merchant-facing
 text in the plugin — and Billit's terms and privacy policy — are written in
 Greek.
 
-= Connect in a few clicks =
+= Connecting is one click; setup is a few more steps =
 
-Billit Invoicing for myDATA connects itself: click
-"Σύνδεση με Billit" ("Connect with Billit") in the plugin settings, approve
-the connection from your Billit account, and you land back already
-connected. No API keys to copy, no code.
+Connecting the store is automatic: click "Σύνδεση με Billit" ("Connect with
+Billit") in the plugin settings, approve the connection from your Billit
+account, and you land back already connected. No API keys to copy, no code.
+
+Connecting is only the first step. The documents are issued by your Billit
+account, so that account has to be set up before real orders go through:
+a myDATA connection, the document types, and the default myDATA
+classifications. The Installation section below lists every step, and the
+status card in the plugin shows which ones are still missing.
 
 = Setup status at a glance =
 
@@ -43,8 +48,9 @@ After you connect, the settings screen shows a status card: whether a myDATA
 channel is active, whether both document types (receipt and invoice) exist,
 GSIS credentials for VAT-number autofill, and the default myDATA
 classification mapping. Each unmet item links straight to the Billit page
-that fixes it. While you set up, you can keep the store in test mode —
-documents are created, nothing is transmitted.
+that fixes it. A newly connected store starts in test mode: documents are
+created, nothing is transmitted to myDATA. You switch test mode off in
+Billit when you are ready to go live.
 
 = Orders are never silently lost =
 
@@ -66,8 +72,16 @@ it.
 
 = What you need =
 
-A Billit account (free to create during setup) and an active WooCommerce
-8.9+ install. Nothing else.
+* An active WooCommerce 8.9+ install.
+* A Billit account (free to create during setup; issuing documents is a
+  paid service).
+* In that Billit account: a myDATA connection (your own AADE credentials or
+  a certified provider), one receipt and one invoice document type, and the
+  default myDATA classifications. Your accountant can tell you which
+  classifications and which myDATA route apply to your business.
+* Optional: GSIS credentials, for the VAT-number autofill at checkout.
+* Optional: OSS enabled in Billit, if you sell to consumers in other EU
+  countries under the OSS scheme.
 
 == External services ==
 
@@ -109,11 +123,28 @@ Please review both before connecting:
    Billit).
 3. Click **"Σύνδεση με Billit"** ("Connect with Billit") and approve the
    connection in Billit.
-4. Check the "Κατάσταση εγκατάστασης Billit" (Billit setup status) card and
-   fix anything that isn't green (myDATA channel, document types, GSIS,
-   classification mapping).
-5. Done — the next order that reaches the status you chose (e.g.
-   "Ολοκληρωμένη", Completed) is sent automatically.
+4. Check the "Κατάσταση εγκατάστασης Billit" (Billit setup status) card.
+   Each row that isn't green is a setup step still to do in Billit, and
+   links to the Billit page for it:
+   * myDATA: connect a myDATA channel (required).
+   * Τύποι παραστατικών: create one receipt (ΑΛΠ) and one invoice
+     (Τιμολόγιο Πώλησης) document type (required).
+   * Αντιστοίχιση myDATA: set the default myDATA classifications
+     (recommended; without them documents can fail at transmission).
+   * GSIS: add your GSIS credentials for the VAT-number autofill (optional).
+   * OSS: enable it only if you sell under the OSS scheme (optional).
+5. Choose when documents are issued: "Αποστολή παραστατικών όταν η
+   παραγγελία είναι" (Send invoices when order is) — "Ολοκληρωμένη"
+   (Completed, the default) or "Σε επεξεργασία" (Processing).
+6. If you offer cash on delivery, open the store in Billit (the WooCommerce
+   page, "Επεξεργασία") and fill in "Προϊόν Billit για χρέωση
+   αντικαταβολής (ID)". Without it, an order with a COD fee becomes a draft.
+7. Place two or three test orders. The store is in test mode
+   ("Δοκιμαστική λειτουργία"), so the documents are created in Billit but
+   not transmitted to myDATA. Check that they look right.
+8. Go live: on the same store page in Billit, untick "Δοκιμαστική
+   λειτουργία" and save. From then on, every order that reaches the status
+   you chose is issued and transmitted automatically.
 
 == Frequently Asked Questions ==
 
@@ -129,6 +160,23 @@ and approve from your Billit account — no values are copied by hand. If
 your site isn't reachable from Billit (e.g. local development, basic auth),
 there is a manual token/secret connection on the same page.
 
+= Why are my documents not transmitted to myDATA? =
+
+Most often because the store is still in test mode. Every newly connected
+store starts in test mode ("Δοκιμαστική λειτουργία"): documents are created
+in Billit but not transmitted, and the status card in the plugin shows a
+notice. Untick it on the store's page in Billit when you are ready to go
+live. The other common reason is a row on the status card that isn't green
+yet, such as a missing myDATA connection.
+
+= Is there a sandbox for testing? =
+
+There is no separate sandbox. Test mode does that job: connect a test store
+and leave "Δοκιμαστική λειτουργία" on. Documents are created but nothing is
+transmitted to myDATA. Note that test documents take normal numbers in
+their series, so it is best to test in a Billit account that is not yet
+used for real invoicing.
+
 = What happens if a document fails? =
 
 There are two different cases. If the order never reaches Billit (a network
@@ -141,9 +189,11 @@ Billit.
 
 = Does it support cash on delivery (COD)? =
 
-Yes, the COD fee is added as a separate line on the document. For a
-cancellation or refund, the credit note is issued manually from your Billit
-account.
+Yes, the COD fee is added as a separate line on the document, once you
+have set "Προϊόν Billit για χρέωση αντικαταβολής (ID)" on the store's page
+in Billit. Until you do, an order with a COD fee is created as a draft for
+you to review. For a cancellation or refund, the credit note is issued
+manually from your Billit account.
 
 = Does it work with the new block-based checkout? =
 
@@ -169,12 +219,19 @@ connect onwards.
 
 == Changelog ==
 
+= 1.0.1 =
+* The Greek text on the settings screen and the setup status card now
+  addresses the merchant in the polite plural.
+
 = 1.0.0 =
 * First release: one-click connection, automatic receipts and invoices, VAT
   number autofill at checkout, product sync, setup status card, drafts
   instead of lost orders.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Wording-only update of the Greek admin text. No functional changes.
 
 = 1.0.0 =
 First release.
